@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Tarni Sky by SMTN Group — 100% Offline Moonrise, Sunrise, Planet Finder, Live Sky Compass & Smart Voice Alarms in 12+ Indian Languages." />
+  <title>Tarni Sky — Offline Moon & Planet Finder | SMTN Group</title>
+  <link rel="icon" type="image/png" href="TarniSky-Stars-512.png" />
+  <style>
+    :root {
+      --bg: #030716;
+      --bg-card: rgba(13, 20, 48, 0.78);
+      --border: rgba(56, 189, 248, 0.24);
+      --cyan: #00e5ff;
+      --purple: #a855f7;
+      --gold: #facc15;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(168, 85, 247, 0.16), transparent 35%),
+        radial-gradient(circle at 85% 10%, rgba(0, 229, 255, 0.14), transparent 35%),
+        radial-gradient(circle at 50% 80%, rgba(250, 204, 21, 0.06), transparent 40%);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(3, 7, 22, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #fff;
+    }
+    .brand img {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      box-shadow: 0 0 18px rgba(0, 229, 255, 0.35);
+    }
+    .brand-text strong { display: block; font-size: 1.15rem; letter-spacing: 0.3px; }
+    .brand-text span { font-size: 0.72rem; color: var(--gold); font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; }
+    nav { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--cyan); }
+
+    /* Container */
+    .container { max-width: 1100px; margin: auto; padding: 0 20px; }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 72px 10px 64px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--gold);
+      background: rgba(250, 204, 21, 0.1);
+      border: 1px solid rgba(250, 204, 21, 0.3);
+      margin-bottom: 22px;
+    }
+    .hero-logo {
+      width: 140px;
+      height: 140px;
+      border-radius: 32px;
+      box-shadow: 0 0 50px rgba(0, 229, 255, 0.32), 0 0 24px rgba(168, 85, 247, 0.3);
+      margin-bottom: 24px;
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .hero h1 {
+      font-size: clamp(2.1rem, 5vw, 3.4rem);
+      font-weight: 900;
+      line-height: 1.15;
+      background: linear-gradient(90deg, var(--cyan), #c084fc, var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 16px;
+    }
+    .hero p {
+      max-width: 680px;
+      margin: 0 auto 30px;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: linear-gradient(90deg, #06b6d4, #7c3aed);
+      color: #fff;
+      padding: 14px 28px;
+      border-radius: 14px;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 10px 28px rgba(124, 58, 237, 0.4);
+      transition: transform 0.2s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); }
+    .btn-outline {
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.6);
+      color: var(--text);
+      padding: 14px 26px;
+      border-radius: 14px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .btn-outline:hover { border-color: var(--cyan); color: var(--cyan); }
+
+    /* Stats Strip */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin: 10px 0 64px;
+    }
+    .stat-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+    }
+    .stat-box strong { display: block; font-size: 1.5rem; color: var(--gold); }
+    .stat-box span { font-size: 0.88rem; color: var(--muted); }
+
+    /* Section Headings */
+    section { padding: 36px 0; }
+    .sec-title {
+      font-size: 1.85rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+    .sec-sub {
+      color: var(--muted);
+      margin-bottom: 28px;
+      font-size: 0.98rem;
+    }
+
+    /* Feature Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .card:hover { border-color: var(--cyan); transform: translateY(-3px); }
+    .card-icon { font-size: 1.8rem; margin-bottom: 12px; display: block; }
+    .card h3 { color: var(--cyan); font-size: 1.12rem; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.94rem; }
+
+    /* About & Contact Boxes */
+    .glass-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px;
+    }
+    .glass-panel p { color: #cbd5e1; margin-bottom: 14px; }
+    .glass-panel p:last-child { margin-bottom: 0; }
+
+    .contact-panel {
+      text-align: center;
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.12), rgba(168, 85, 247, 0.16));
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 40px 24px;
+    }
+    .email-pill {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 12px 26px;
+      border-radius: 12px;
+      background: rgba(3, 7, 22, 0.75);
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 1.1rem;
+      text-decoration: none;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 64px;
+      border-top: 1px solid var(--border);
+      background: rgba(2, 5, 16, 0.9);
+      padding: 34px 20px;
+    }
+    .footer-inner {
+      max-width: 1100px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    .footer-links a { color: var(--muted); text-decoration: none; }
+    .footer-links a:hover { color: var(--cyan); }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav-container">
+    <a href="index.html" class="brand">
+      <img src="TarniSky-Stars-512.png" alt="Tarni Sky Logo" />
+      <div class="brand-text">
+        <strong>Tarni Sky</strong>
+        <span>Powered by SMTN Group</span>
+      </div>
+    </a>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#about">About Us</a>
+      <a href="privacy-policy.html">Privacy Policy</a>
+      <a href="terms.html">Terms</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <!-- Hero -->
+  <div class="hero">
+    <span class="badge">✨ 100% Offline Astronomy • Made for India</span>
+    <img src="TarniSky-Stars-512.png" alt="Tarni Sky App Icon" class="hero-logo" />
+    <h1>Track the Moon, Sun & Planets — Even Without Internet</h1>
+    <p>
+      Get exact Moonrise & Moonset timings for fasting (Karwa Chauth, Sankashti, Purnima),
+      a live Compass Sky Finder, offline Voice Alarms, and Birthday Moon Posters in 12+ Indian languages.
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">🚀 Coming Soon on Google Play</a>
+      <a href="privacy-policy.html" class="btn-outline">🔒 Privacy Policy</a>
+    </div>
+  </div>
+
+  <!-- Highlights -->
+  <div class="stats">
+    <div class="stat-box"><strong>100% Offline</strong><span>Zero Internet Required</span></div>
+    <div class="stat-box"><strong>12+ Languages</strong><span>Hindi, English & Regional</span></div>
+    <div class="stat-box"><strong>9 Celestial Bodies</strong><span>Moon, Sun & 7 Planets</span></div>
+    <div class="stat-box"><strong>No Login</strong><span>Complete User Privacy</span></div>
+  </div>
+
+  <!-- Features -->
+  <section id="features">
+    <h2 class="sec-title">Powerful Features</h2>
+    <p class="sec-sub">Engineered for accuracy, speed, and zero-server offline reliability.</p>
+    <div class="grid">
+      <div class="card">
+        <span class="card-icon">🌙</span>
+        <h3>Exact Moon & Sun Timings</h3>
+        <p>Accurate on-device calculations for Moonrise, Moonset, Sunrise, Sunset, Golden Hour, and real-time Moon Phase illumination.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🔔</span>
+        <h3>Smart Offline Voice Alarms</h3>
+        <p>Set Moonrise, Sunrise, or Planet alarms with native Android AlarmManager and built-in offline Text-to-Speech voice alerts.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🧭</span>
+        <h3>Live Compass Sky Finder</h3>
+        <p>Point your phone toward the sky to locate the Moon and all 7 planets in real time, with gentle vibration feedback when aligned.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🎂</span>
+        <h3>Birthday Moon & Share Cards</h3>
+        <p>See the exact Moon phase on your birth date and generate ready-to-share WhatsApp Moonrise cards for family and festivals.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">📍</span>
+        <h3>GPS + Offline City Database</h3>
+        <p>Automatically detects your coordinates via GPS or lets you pick major Indian cities offline for instant sky timings.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🛡️</span>
+        <h3>Privacy-First Architecture</h3>
+        <p>No account creation, no cloud tracking, and your GPS coordinates never leave your phone.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Us -->
+  <section id="about">
+    <h2 class="sec-title">About Us</h2>
+    <p class="sec-sub">Who builds Tarni Sky</p>
+    <div class="glass-panel">
+      <p>
+        <strong>Tarni Sky</strong> is designed and developed by <strong>SMTN Group</strong> to make everyday astronomy
+        simple, fast, and accessible to everyone across India and the world.
+      </p>
+      <p>
+        Whether you are checking Moonrise timings for traditional fasts and festivals, planning golden-hour photography,
+        or spotting Jupiter and Saturn in the night sky, Tarni Sky performs all astronomical math directly on your phone —
+        ensuring instant results even in low-network or offline areas.
+      </p>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="contact-panel">
+      <h2 class="sec-title" style="margin-bottom: 10px;">Contact & Support</h2>
+      <p style="color: var(--muted); max-width: 560px; margin: auto;">
+        Have a question, feature request, or need help with Tarni Sky? Reach out directly to our support team.
+      </p>
+      <a href="mailto:support.tarnisky@gmail.com" class="email-pill">✉️ support.tarnisky@gmail.com</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div>© 2026 <strong>SMTN Group</strong> • Tarni Sky: Moon & Planet Finder. All rights reserved.</div>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="privacy-policy.html">Privacy Policy</a>
+      <a href="terms.html">Terms & Conditions</a>
+      <a href="mailto:support.tarnisky@gmail.com">Support</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
